@@ -1,0 +1,289 @@
+/* =========================================================
+   1. COLOR SETTINGS (easy to customize!)
+   Change a color here and it updates everywhere on the page.
+   ========================================================= */
+:root {
+  --accent: #4f46e5;        /* main blue-purple */
+  --accent-dark: #3730a3;   /* darker shade for hover */
+  --accent-light: #eef2ff;  /* very light tint for backgrounds */
+  --text-dark: #1e1b4b;     /* headings and prices */
+  --text-gray: #6b7280;     /* descriptions */
+  --page-bg: #f6f7fb;       /* very light gray page background */
+  --card-bg: #ffffff;
+}
+
+
+/* =========================================================
+   2. RESET & BASE STYLES
+   ========================================================= */
+
+/* Remove default spacing; border-box makes width math easier
+   (padding and border count inside the element's width). */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  background-color: var(--page-bg);
+  color: var(--text-dark);
+  line-height: 1.6;
+  padding: 64px 24px;
+}
+
+ul {
+  list-style: none;
+}
+
+
+/* =========================================================
+   3. PAGE HEADER
+   ========================================================= */
+
+.page-header {
+  text-align: center;
+  max-width: 600px;
+  margin: 0 auto 48px;       /* auto left/right centers the block */
+}
+
+.page-title {
+  font-size: 2.4rem;
+  font-weight: 800;
+  margin-bottom: 8px;
+}
+
+.page-subtitle {
+  font-size: 1rem;
+  color: var(--text-gray);
+}
+
+
+/* =========================================================
+   4. PRODUCT GRID (CSS Grid)
+   Desktop: 3 equal columns in one row.
+   ========================================================= */
+
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);   /* three equal columns */
+  gap: 24px;                               /* space between cards */
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+
+/* =========================================================
+   5. PRODUCT CARD
+   ========================================================= */
+
+.product-card {
+  position: relative;                      /* lets the badge sit on top of the card */
+  display: flex;
+  flex-direction: column;                  /* stack image, info, prompt vertically */
+  background-color: var(--card-bg);
+  border-radius: 20px;                     /* rounded corners */
+  overflow: hidden;                        /* keeps the image inside the rounded corners */
+  box-shadow: 0 6px 20px rgba(30, 27, 75, 0.08);   /* subtle shadow */
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+
+/* Hover effect: the card lifts up a little */
+.product-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 14px 32px rgba(30, 27, 75, 0.16);
+}
+
+/* Small label showing which prompting technique made the card */
+.technique-badge {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  padding: 4px 12px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--accent-dark);
+  background-color: var(--accent-light);
+  border-radius: 999px;                    /* very large radius = pill shape */
+}
+
+/* Craft card badge is filled to stand out a bit more */
+.technique-badge-craft {
+  color: #ffffff;
+  background-color: var(--accent);
+}
+
+/* The Craft card gets a colored top border to look extra polished */
+.product-card-featured {
+  border-top: 5px solid var(--accent);
+}
+
+
+/* =========================================================
+   6. PRODUCT IMAGE
+   ========================================================= */
+
+.product-image {
+  display: block;
+  width: 100%;               /* image always fills the card width */
+  height: auto;              /* keeps the correct proportions */
+  aspect-ratio: 4 / 3;
+  object-fit: cover;         /* crops instead of stretching */
+}
+
+
+/* =========================================================
+   7. PRODUCT INFO (name, description, price, button)
+   ========================================================= */
+
+.product-info {
+  display: flex;
+  flex-direction: column;
+  flex: 1;                   /* fills the leftover height so all buttons line up */
+  padding: 24px;
+}
+
+.product-name {
+  font-size: 1.3rem;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.product-rating {
+  font-size: 0.9rem;
+  color: #f59e0b;            /* gold stars */
+  margin-bottom: 8px;
+}
+
+.product-rating span {
+  color: var(--text-gray);
+  font-weight: 600;
+}
+
+.product-description {
+  font-size: 0.95rem;
+  color: var(--text-gray);
+  margin-bottom: 16px;
+}
+
+/* Feature list used only in the Craft card */
+.feature-list {
+  margin-bottom: 16px;
+}
+
+.feature-list li {
+  font-size: 0.9rem;
+  color: var(--text-dark);
+  padding-left: 22px;
+  position: relative;
+}
+
+/* A check mark drawn before each list item */
+.feature-list li::before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.product-price {
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: var(--text-dark);
+  margin-top: auto;          /* pushes price and button to the bottom of the card */
+  margin-bottom: 16px;
+}
+
+
+/* =========================================================
+   8. BUY NOW BUTTON
+   ========================================================= */
+
+.buy-button {
+  display: block;
+  text-align: center;
+  padding: 12px 24px;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #ffffff;
+  text-decoration: none;
+  background-color: var(--accent);
+  border-radius: 10px;
+  transition: background-color 0.2s, transform 0.2s;
+}
+
+/* Hover effect: darker color and a small lift */
+.buy-button:hover {
+  background-color: var(--accent-dark);
+  transform: translateY(-2px);
+}
+
+/* Keyboard users see an outline when they tab to the button */
+.buy-button:focus-visible {
+  outline: 3px solid #a5b4fc;
+  outline-offset: 2px;
+}
+
+
+/* =========================================================
+   9. "VIEW THE PROMPT" BOX
+   ========================================================= */
+
+.prompt-box {
+  padding: 16px 24px;
+  font-size: 0.85rem;
+  color: var(--text-gray);
+  background-color: var(--accent-light);
+}
+
+.prompt-box summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--accent-dark);
+}
+
+.prompt-box p {
+  margin-top: 8px;
+}
+
+
+/* =========================================================
+   10. RESPONSIVE DESIGN (Media Queries)
+   ========================================================= */
+
+/* ----- Tablet (980px and below): two columns, third card below ----- */
+@media (max-width: 980px) {
+  .product-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  /* The third card sits alone on the second row, centered.
+     Its width equals one column: half the grid minus half the gap. */
+  .product-card:last-child {
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: calc(50% - 12px);
+  }
+}
+
+/* ----- Mobile (600px and below): one column, cards stacked ----- */
+@media (max-width: 600px) {
+  body {
+    padding: 40px 16px;
+  }
+
+  .page-title {
+    font-size: 1.8rem;
+  }
+
+  .product-grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* Undo the tablet rule so the third card is full width again */
+  .product-card:last-child {
+    width: 100%;
+  }
+}

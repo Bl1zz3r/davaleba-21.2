@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <!-- Makes the page scale correctly on phones -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Our Featured Products</title>
+
+  <!-- Link to our CSS file (keep it in the same folder as this file) -->
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+
+  <header class="page-header">
+    <h1 class="page-title">Our Featured Products</h1>
+    <p class="page-subtitle">
+      Discover our products and explore three different AI prompting techniques.
+    </p>
+  </header>
+
+  <main>
+
+    <!-- =====================================================
+         SECTION 1: ZERO-SHOT PROMPTING
+         One simple instruction and NO examples.
+
+         Prompt used:
+         "Create three product cards: Wireless Headphones $59.99,
+          Wireless Mouse $19.99 and Power Bank $29.99. Each card needs
+          an image, a short description and a Buy Now button."
+         ===================================================== -->
+    <section class="technique-section" aria-labelledby="zero-shot-title">
+      <header class="section-header">
+        <h2 class="section-title" id="zero-shot-title">Zero-Shot Prompting</h2>
+        <p class="section-intro">One direct instruction. No examples.</p>
+        <!-- <details> shows or hides the prompt. It works with HTML only, no JavaScript -->
+        <details class="prompt-box">
+          <summary>View the prompt</summary>
+          <p>“Create three product cards: Wireless Headphones $59.99, Wireless Mouse $19.99 and Power Bank $29.99. Each card needs an image, a short description and a Buy Now button.”</p>
+        </details>
+      </header>
+
+      <div class="product-grid">
+
+      <article class="product-card">
+        <span class="technique-badge">Zero-Shot</span>
+        <!-- Tip: replace the src below with your own image, e.g. src="headphones.jpg" -->
+        <img class="product-image" alt="Illustration of wireless headphones" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300'%3E%3Crect width='400' height='300' fill='%23e8edff'/%3E%3Cpath d='M105 175 C105 60 295 60 295 175' fill='none' stroke='%234f46e5' stroke-width='16' stroke-linecap='round'/%3E%3Crect x='80' y='150' width='56' height='95' rx='24' fill='%231e1b4b'/%3E%3Crect x='264' y='150' width='56' height='95' rx='24' fill='%231e1b4b'/%3E%3Crect x='96' y='170' width='14' height='55' rx='7' fill='%236366f1'/%3E%3Crect x='290' y='170' width='14' height='55' rx='7' fill='%236366f1'/%3E%3C/svg%3E">
+        <div class="product-info">
+          <h3 class="product-name">Wireless Headphones</h3>
+          <p class="product-description">Comfortable over-ear headphones with clear sound and long battery life.</p>
+          <p class="product-price">$59.99</p>
+          <a href="#" class="buy-button">Buy Now</a>
+        </div>
+      </article>
+
+      <article class="product-card">
+        <span class="technique-badge">Zero-Shot</span>
+        <!-- Tip: replace the src below with your own image, e.g. src="mouse.jpg" -->
+        <img class="product-image" alt="Illustration of a wireless mouse" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300'%3E%3Crect width='400' height='300' fill='%23e8edff'/%3E%3Cpath d='M200 45 C140 45 130 110 130 160 C130 230 160 262 200 262 C240 262 270 230 270 160 C270 110 260 45 200 45 Z' fill='%231e1b4b'/%3E%3Cpath d='M200 45 V135 M130 135 H270' stroke='%234f46e5' stroke-width='6' fill='none'/%3E%3Crect x='190' y='75' width='20' height='40' rx='10' fill='%236366f1'/%3E%3C/svg%3E">
+        <div class="product-info">
+          <h3 class="product-name">Wireless Mouse</h3>
+          <p class="product-description">A slim, quiet wireless mouse that stays comfortable all day.</p>
+          <p class="product-price">$19.99</p>
+          <a href="#" class="buy-button">Buy Now</a>
+        </div>
+      </article>
+
+      <article class="product-card">
+        <span class="technique-badge">Zero-Shot</span>
+        <!-- Tip: replace the src below with your own image, e.g. src="powerbank.jpg" -->
+        <img class="product-image" alt="Illustration of a power bank" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300'%3E%3Crect width='400' height='300' fill='%23e8edff'/%3E%3Crect x='105' y='75' width='190' height='150' rx='28' fill='%231e1b4b'/%3E%3Crect x='130' y='108' width='28' height='14' rx='5' fill='%236366f1'/%3E%3Crect x='168' y='108' width='28' height='14' rx='5' fill='%236366f1'/%3E%3Crect x='206' y='108' width='28' height='14' rx='5' fill='%236366f1'/%3E%3Crect x='244' y='108' width='28' height='14' rx='5' fill='%23c7d2fe'/%3E%3Crect x='130' y='170' width='56' height='18' rx='7' fill='%234f46e5'/%3E%3Ccircle cx='260' cy='180' r='12' fill='%23c7d2fe'/%3E%3C/svg%3E">
+        <div class="product-info">
+          <h3 class="product-name">Power Bank</h3>
+          <p class="product-description">A pocket-sized charger that powers up your phone up to three times.</p>
+          <p class="product-price">$29.99</p>
+          <a href="#" class="buy-button">Buy Now</a>
+        </div>
+      </article>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         SECTION 2: FEW-SHOT PROMPTING
+         The prompt contains EXAMPLES. The AI follows their pattern,
+         so these cards match the Zero-Shot cards.
+
+         Prompt used:
+         "Here are two product cards I already made:
+            Example 1: Wireless Headphones / one short sentence / $59.99 / Buy Now
+            Example 2: Wireless Mouse / one short sentence / $19.99 / Buy Now
+          Following the same structure and style, create cards for:
+          Smart Watch $89.99, Laptop Stand $24.99, Webcam $49.99."
+         ===================================================== -->
+    <section class="technique-section" aria-labelledby="few-shot-title">
+      <header class="section-header">
+        <h2 class="section-title" id="few-shot-title">Few-Shot Prompting</h2>
+        <p class="section-intro">The prompt includes examples, and the AI copies their pattern.</p>
+        <!-- <details> shows or hides the prompt. It works with HTML only, no JavaScript -->
+        <details class="prompt-box">
+          <summary>View the prompt</summary>
+          <p>“Here are two product cards I already made.</p>
+          <p>Example 1: Wireless Headphones, one short sentence, $59.99, Buy Now.<br>
+             Example 2: Wireless Mouse, one short sentence, $19.99, Buy Now.</p>
+          <p>Following the same structure and style, create cards for: Smart Watch $89.99, Laptop Stand $24.99 and Webcam $49.99.”</p>
+        </details>
+      </header>
+
+      <div class="product-grid">
+
+      <article class="product-card">
+        <span class="technique-badge">Few-Shot</span>
+        <!-- Tip: replace the src below with your own image, e.g. src="watch.jpg" -->
+        <img class="product-image" alt="Illustration of a smart watch" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300'%3E%3Crect width='400' height='300' fill='%23ede9fe'/%3E%3Crect x='170' y='15' width='60' height='270' rx='20' fill='%23312e81'/%3E%3Crect x='135' y='80' width='130' height='140' rx='32' fill='%231e1b4b'/%3E%3Crect x='147' y='92' width='106' height='116' rx='22' fill='%23c7d2fe'/%3E%3Cpath d='M200 150 V120 M200 150 L222 162' stroke='%231e1b4b' stroke-width='8' stroke-linecap='round'/%3E%3Ccircle cx='200' cy='150' r='7' fill='%234f46e5'/%3E%3C/svg%3E">
+        <div class="product-info">
+          <h3 class="product-name">Smart Watch</h3>
+          <p class="product-description">Track your steps, heart rate and notifications right from your wrist.</p>
+          <p class="product-price">$89.99</p>
+          <a href="#" class="buy-button">Buy Now</a>
+        </div>
+      </article>
+
+      <article class="product-card">
+        <span class="technique-badge">Few-Shot</span>
+        <!-- Tip: replace the src below with your own image, e.g. src="stand.jpg" -->
+        <img class="product-image" alt="Illustration of a laptop on a stand" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300'%3E%3Crect width='400' height='300' fill='%23ede9fe'/%3E%3Crect x='115' y='45' width='170' height='110' rx='12' fill='%231e1b4b'/%3E%3Crect x='127' y='57' width='146' height='86' rx='6' fill='%23c7d2fe'/%3E%3Crect x='90' y='160' width='220' height='14' rx='7' fill='%234f46e5'/%3E%3Cpath d='M145 176 L125 250 M255 176 L275 250' stroke='%236366f1' stroke-width='14' stroke-linecap='round'/%3E%3C/svg%3E">
+        <div class="product-info">
+          <h3 class="product-name">Laptop Stand</h3>
+          <p class="product-description">An adjustable aluminum stand that lifts your screen to eye level.</p>
+          <p class="product-price">$24.99</p>
+          <a href="#" class="buy-button">Buy Now</a>
+        </div>
+      </article>
+
+      <article class="product-card">
+        <span class="technique-badge">Few-Shot</span>
+        <!-- Tip: replace the src below with your own image, e.g. src="webcam.jpg" -->
+        <img class="product-image" alt="Illustration of a webcam" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300'%3E%3Crect width='400' height='300' fill='%23ede9fe'/%3E%3Ccircle cx='200' cy='115' r='72' fill='%231e1b4b'/%3E%3Ccircle cx='200' cy='115' r='50' fill='%236366f1'/%3E%3Ccircle cx='200' cy='115' r='30' fill='%23c7d2fe'/%3E%3Ccircle cx='200' cy='115' r='14' fill='%231e1b4b'/%3E%3Crect x='172' y='190' width='56' height='24' rx='6' fill='%234f46e5'/%3E%3Crect x='145' y='214' width='110' height='16' rx='8' fill='%231e1b4b'/%3E%3C/svg%3E">
+        <div class="product-info">
+          <h3 class="product-name">Webcam</h3>
+          <p class="product-description">A Full HD webcam with a built-in microphone for clear video calls.</p>
+          <p class="product-price">$49.99</p>
+          <a href="#" class="buy-button">Buy Now</a>
+        </div>
+      </article>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         SECTION 3: CRAFT PROMPTING
+         A detailed, structured prompt. That is why these cards have
+         extras: a rating, a feature list and an accent border.
+
+         Prompt used:
+         ROLE: You are an expert UI designer.
+         CONTEXT: A beginner-friendly e-commerce page with product
+                  cards in a blue and purple theme.
+         TASK: Design polished cards for a Bluetooth Speaker $39.99,
+               a Mechanical Keyboard $79.99 and Wireless Earbuds $49.99.
+         REQUIREMENTS: Image, name, short description, price, Buy Now
+                  button, a rating and three key features.
+         CONSTRAINTS: HTML and CSS only, no JavaScript, match the other
+                  cards, short beginner-friendly copy.
+         EXPECTED OUTPUT: Three semantic article cards plus their CSS.
+         ===================================================== -->
+    <section class="technique-section" aria-labelledby="craft-title">
+      <header class="section-header">
+        <h2 class="section-title" id="craft-title">Craft Prompting</h2>
+        <p class="section-intro">A detailed, carefully structured prompt: role, context, task, requirements, constraints and expected output.</p>
+        <!-- <details> shows or hides the prompt. It works with HTML only, no JavaScript -->
+        <details class="prompt-box">
+          <summary>View the prompt</summary>
+          <p><strong>Role:</strong> You are an expert UI designer.</p>
+          <p><strong>Context:</strong> A beginner-friendly e-commerce page with product cards in a blue and purple theme.</p>
+          <p><strong>Task:</strong> Design polished cards for a Bluetooth Speaker $39.99, a Mechanical Keyboard $79.99 and Wireless Earbuds $49.99.</p>
+          <p><strong>Requirements:</strong> Image, name, short description, price, Buy Now button, a rating and three key features.</p>
+          <p><strong>Constraints:</strong> HTML and CSS only, no JavaScript, match the other cards, short beginner-friendly copy.</p>
+          <p><strong>Expected output:</strong> Three semantic article cards plus their CSS.</p>
+        </details>
+      </header>
+
+      <div class="product-grid">
+
+      <article class="product-card product-card-featured">
+        <span class="technique-badge technique-badge-craft">Craft</span>
+        <!-- Tip: replace the src below with your own image, e.g. src="speaker.jpg" -->
+        <img class="product-image" alt="Illustration of a Bluetooth speaker" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300'%3E%3Crect width='400' height='300' fill='%23e0e7ff'/%3E%3Crect x='135' y='45' width='130' height='210' rx='34' fill='%231e1b4b'/%3E%3Ccircle cx='200' cy='110' r='30' fill='%236366f1'/%3E%3Ccircle cx='200' cy='110' r='12' fill='%23c7d2fe'/%3E%3Ccircle cx='200' cy='190' r='24' fill='%234f46e5'/%3E%3Ccircle cx='200' cy='190' r='9' fill='%23c7d2fe'/%3E%3C/svg%3E">
+        <div class="product-info">
+          <h3 class="product-name">Bluetooth Speaker</h3>
+          <p class="product-rating" aria-label="Rated 4.8 out of 5">★★★★★ <span>4.8</span></p>
+          <p class="product-description">A compact, water-resistant speaker with deep bass for home or travel.</p>
+          <ul class="feature-list">
+            <li>12-hour battery</li>
+            <li>Water resistant</li>
+            <li>Easy Bluetooth pairing</li>
+          </ul>
+          <p class="product-price">$39.99</p>
+          <a href="#" class="buy-button">Buy Now</a>
+        </div>
+      </article>
+
+      <article class="product-card product-card-featured">
+        <span class="technique-badge technique-badge-craft">Craft</span>
+        <!-- Tip: replace the src below with your own image, e.g. src="keyboard.jpg" -->
+        <img class="product-image" alt="Illustration of a mechanical keyboard" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300'%3E%3Crect width='400' height='300' fill='%23e0e7ff'/%3E%3Crect x='50' y='85' width='300' height='135' rx='20' fill='%231e1b4b'/%3E%3Crect x='62' y='100' width='28' height='24' rx='6' fill='%236366f1'/%3E%3Crect x='96' y='100' width='28' height='24' rx='6' fill='%23c7d2fe'/%3E%3Crect x='130' y='100' width='28' height='24' rx='6' fill='%23c7d2fe'/%3E%3Crect x='164' y='100' width='28' height='24' rx='6' fill='%236366f1'/%3E%3Crect x='198' y='100' width='28' height='24' rx='6' fill='%23c7d2fe'/%3E%3Crect x='232' y='100' width='28' height='24' rx='6' fill='%23c7d2fe'/%3E%3Crect x='266' y='100' width='28' height='24' rx='6' fill='%236366f1'/%3E%3Crect x='300' y='100' width='28' height='24' rx='6' fill='%23c7d2fe'/%3E%3Crect x='62' y='134' width='28' height='24' rx='6' fill='%23c7d2fe'/%3E%3Crect x='96' y='134' width='28' height='24' rx='6' fill='%23c7d2fe'/%3E%3Crect x='130' y='134' width='28' height='24' rx='6' fill='%236366f1'/%3E%3Crect x='164' y='134' width='28' height='24' rx='6' fill='%23c7d2fe'/%3E%3Crect x='198' y='134' width='28' height='24' rx='6' fill='%23c7d2fe'/%3E%3Crect x='232' y='134' width='28' height='24' rx='6' fill='%236366f1'/%3E%3Crect x='266' y='134' width='28' height='24' rx='6' fill='%23c7d2fe'/%3E%3Crect x='300' y='134' width='28' height='24' rx='6' fill='%23c7d2fe'/%3E%3Crect x='62' y='168' width='50' height='24' rx='6' fill='%23c7d2fe'/%3E%3Crect x='120' y='168' width='150' height='24' rx='6' fill='%236366f1'/%3E%3Crect x='278' y='168' width='60' height='24' rx='6' fill='%23c7d2fe'/%3E%3C/svg%3E">
+        <div class="product-info">
+          <h3 class="product-name">Mechanical Keyboard</h3>
+          <p class="product-rating" aria-label="Rated 4.7 out of 5">★★★★★ <span>4.7</span></p>
+          <p class="product-description">A quiet mechanical keyboard with a compact layout and soft backlight.</p>
+          <ul class="feature-list">
+            <li>Soft backlight</li>
+            <li>Compact layout</li>
+            <li>USB-C cable</li>
+          </ul>
+          <p class="product-price">$79.99</p>
+          <a href="#" class="buy-button">Buy Now</a>
+        </div>
+      </article>
+
+      <article class="product-card product-card-featured">
+        <span class="technique-badge technique-badge-craft">Craft</span>
+        <!-- Tip: replace the src below with your own image, e.g. src="earbuds.jpg" -->
+        <img class="product-image" alt="Illustration of wireless earbuds" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300'%3E%3Crect width='400' height='300' fill='%23e0e7ff'/%3E%3Ccircle cx='150' cy='110' r='38' fill='%231e1b4b'/%3E%3Crect x='170' y='125' width='16' height='95' rx='8' fill='%231e1b4b'/%3E%3Ccircle cx='150' cy='110' r='13' fill='%236366f1'/%3E%3Ccircle cx='250' cy='110' r='38' fill='%231e1b4b'/%3E%3Crect x='214' y='125' width='16' height='95' rx='8' fill='%231e1b4b'/%3E%3Ccircle cx='250' cy='110' r='13' fill='%236366f1'/%3E%3C/svg%3E">
+        <div class="product-info">
+          <h3 class="product-name">Wireless Earbuds</h3>
+          <p class="product-rating" aria-label="Rated 4.6 out of 5">★★★★★ <span>4.6</span></p>
+          <p class="product-description">Lightweight earbuds with noise cancelling and a handy charging case.</p>
+          <ul class="feature-list">
+            <li>24-hour battery with case</li>
+            <li>Noise cancelling</li>
+            <li>Sweat resistant</li>
+          </ul>
+          <p class="product-price">$49.99</p>
+          <a href="#" class="buy-button">Buy Now</a>
+        </div>
+      </article>
+      </div>
+    </section>
+
+  </main>
+
+</body>
+</html>
